@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>每日热点资讯</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f6f8fa;
+      color: #333;
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      background: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #111;
+    }
+    .hot-list {
+      margin-top: 20px;
+    }
+    .hot-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .hot-item:hover {
+      transform: translateY(-2px);
+      background: #fcfcfc;
+    }
+    .hot-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 8px;
+    }
+    .hot-info {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+    .hot-desc {
+      font-size: 14px;
+      color: #555;
+    }
+    .back-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .back-top.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>每日热点资讯</h1>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hot-list" id="hotList"></div>
+</div>
+
+<div class="back-top" id="backTop">↑</div>
+
+<script>
+  const hotData = [
+    {
+      title: "2026年全国两会热点总结：民生、科技、经济成关键词",
+      time: "2026-03-14",
+      source: "央视新闻",
+      desc: "今年两会重点关注就业、养老、新能源产业、人工智能发展规划，多项政策将直接影响百姓生活与企业发展。"
+    },
+    {
+      title: "国产大模型全面开放商用，多行业迎来智能化升级",
+      time: "2026-03-14",
+      source: "科技日报",
+      desc: "多家国内AI大模型宣布降低使用门槛，面向中小企业开放API，教育、医疗、制造等行业智能化速度加快。"
+    },
+    {
+      title: "多地出台楼市新政，优化首付比例与贷款利率",
+      time: "2026-03-13",
+      source: "财经网",
+      desc: "全国多个城市调整房地产政策，降低购房成本，支持刚需和改善型住房需求，市场预期逐步回暖。"
+    },
+    {
+      title: "2026年手机行业趋势：轻薄长续航+AI功能成标配",
+      time: "2026-03-13",
+      source: "数码头条",
+      desc: "今年新发布的旗舰手机普遍强化AI体验、续航与影像能力，价格更亲民，换机周期开始缩短。"
+    }
+  ];
+
+  const list = document.getElementById("hotList");
+  hotData.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "hot-item";
+    div.innerHTML = `
+      <div class="hot-info">
+        <span>${item.time}</span>
+        <span>${item.source}</span>
+      </div>
+      <div class="hot-title">${item.title}</div>
+      <div class="hot-desc">${item.desc}</div>
+    `;
+    list.appendChild(div);
+  });
+
+  const backTop = document.getElementById("backTop");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) backTop.classList.add("show");
+    else backTop.classList.remove("show");
+  });
+  backTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+</body>
+</html>
